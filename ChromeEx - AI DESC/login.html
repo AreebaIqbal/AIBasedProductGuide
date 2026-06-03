@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login & Signup</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #eef2f5;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      padding: 30px;
+      max-width: 420px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    h2 {
+      margin-top: 0;
+      font-weight: 600;
+      text-align: center;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .alert {
+      background-color: #f8d7da;
+      color: #721c24;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-top: 16px;
+      display: none;
+    }
+    .toggle-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #007bff;
+      cursor: pointer;
+    }
+    .toggle-link:hover {
+      text-decoration: underline;
+    }
+    .upload-form {
+      display: none;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="formTitle">🔐 Login to Upload</h2>
+
+    <div class="alert" id="alert"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">👤 Username</label>
+        <input type="text" id="username" required />
+      </div>
+      <div class="form-group">
+        <label for="password">🔒 Password</label>
+        <input type="password" id="password" required />
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: center;">
+        <input type="checkbox" id="rememberMe" style="margin-right: 8px;" />
+        <label for="rememberMe" style="font-size: 13px; cursor: pointer;">Remember me (click here)</label>
+      </div>
+      
+      <button type="submit" id="submitBtn">Login</button>
+    </form>
+
+    <div class="upload-form" id="uploadForm">
+      <h3 style="margin-bottom: 12px;">📤 Upload Documentation</h3>
+      <input type="file" id="fileInput" />
+      <button id="uploadBtn" style="margin-top: 12px;">Upload File</button>
+    </div>
+
+    <div class="toggle-link" id="toggleMode">Don't have an account? Sign up</div>
+  </div>
+
+  <script>
+    const formTitle = document.getElementById('formTitle');
+    const toggleMode = document.getElementById('toggleMode');
+    const submitBtn = document.getElementById('submitBtn');
+    let isSignup = false;
+
+    toggleMode.addEventListener('click', () => {
+      isSignup = !isSignup;
+      formTitle.textContent = isSignup ? '📝 Create an Account' : '🔐 Login to Upload';
+      submitBtn.textContent = isSignup ? 'Sign Up' : 'Login';
+      toggleMode.textContent = isSignup
+        ? 'Already have an account? Log in'
+        : "Don't have an account? Sign up";
+    });
+  </script>
+  <script src="login.js"></script>
+</body>
+</html>

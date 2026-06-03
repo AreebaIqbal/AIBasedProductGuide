@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Training Studio</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 700px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+      font-size: 2.5em;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    input[type="file"], input[type="text"] {
+      margin: 20px 0;
+      padding: 15px;
+      width: 100%;
+      max-width: 500px;
+      border: 2px solid #e0e6ed;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .files {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .file-item {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 10px 0;
+      border-left: 4px solid #667eea;
+    }
+
+    #mainContent { 
+      display: none; 
+      margin-top: 30px;
+    }
+
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .option-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border: 2px solid #e9ecef;
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .option-card:hover {
+      border-color: #667eea;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.15);
+    }
+
+    .option-card h3 {
+      margin: 0 0 15px 0;
+      color: #2c3e50;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+
+    .option-card p {
+      margin: 0 0 20px 0;
+      color: #7f8c8d;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .record-btn {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    }
+
+    .record-btn:hover {
+      background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    }
+
+    .ai-icon {
+      font-size: 2em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .training-status {
+      background: #e8f5e8;
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 15px 0;
+      color: #2e7d32;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 AI Agent Training Studio</h1>
+    <p class="subtitle">Train your AI assistant with knowledge files and interactive recordings</p>
+    <p class="subtitle" style="font-size: 1em; color: #667eea; margin-top: -15px; margin-bottom: 30px;">Perfect for creating product demos and interactive guides</p>
+
+    <!-- URL Input Step -->
+    <input type="text" id="urlInput" placeholder="Enter the website URL you want to train your AI on (e.g., https://www.example.com)" />
+    <button id="startBtn">Begin Training Setup</button>
+
+    <!-- Main content after welcome -->
+    <div id="mainContent">
+      <h2>🎯 Training Your AI Agent</h2>
+      <p class="subtitle">Choose how you want to train your AI assistant</p>
+      
+      <div class="options-container">
+        <div class="option-card">
+          <span class="ai-icon">📚</span>
+          <h3>Knowledge Base Training</h3>
+          <p>Upload documents, manuals, and reference materials to teach your AI about specific topics, processes, or company knowledge.</p>
+          <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx" />
+          <div class="files" id="fileList">
+            <h4>📁 Training Materials:</h4>
+            <!-- Files will show here -->
+          </div>
+        </div>
+        
+        <div class="option-card">
+          <span class="ai-icon">🎥</span>
+          <h3>Interactive Session Recording</h3>
+          <p>Record your interactions with websites to teach your AI how to navigate, complete tasks, and understand user workflows.</p>
+          <button id="recordBtn" class="record-btn">🎬 Start Recording Session</button>
+          <button id="replayBtn" style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); margin-top: 15px;">🔄 Replay Training Session</button>
+        </div>
+      </div>
+
+      <div class="training-status" id="trainingStatus" style="display: none;">
+        <strong>🔄 Training in Progress:</strong> Your AI is learning from the provided materials...
+      </div>
+    </div>
+  </div>
+  <script src="landing.js"></script>
+
+</body>
+</html>

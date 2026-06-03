@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate AI Icon</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .icon-container {
+            width: 128px;
+            height: 128px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .icon-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+        .robot-face {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+        }
+        .eyes {
+            display: flex;
+            gap: 12px;
+        }
+        .eye {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+        .eye::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+        }
+        .mouth {
+            width: 20px;
+            height: 8px;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+        }
+        .mouth::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            width: 12px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 0 0 6px 6px;
+        }
+        .antenna {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 15px;
+            background: white;
+            border-radius: 2px;
+        }
+        .antenna::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -2px;
+            width: 8px;
+            height: 8px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        .download-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: center;">
+        <div class="icon-container">
+            <div class="antenna"></div>
+            <div class="robot-face">
+                <div class="eyes">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="mouth"></div>
+            </div>
+        </div>
+        <button class="download-btn" onclick="downloadIcon()">Download Icon</button>
+    </div>
+
+    <script>
+        function downloadIcon() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 128;
+            canvas.height = 128;
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 128, 128);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            // Draw background
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 128, 128);
+            
+            // Draw rounded corners
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, 128, 128, 20);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Draw robot face
+            ctx.fillStyle = 'white';
+            
+            // Eyes
+            ctx.beginPath();
+            ctx.arc(45, 50, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(83, 50, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Eye pupils
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.arc(47, 52, 4, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(85, 52, 4, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Mouth
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.roundRect(54, 70, 20, 8, 0, 0, 10, 10);
+            ctx.fill();
+            
+            // Mouth inner
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.roundRect(58, 74, 12, 4, 0, 0, 6, 6);
+            ctx.fill();
+            
+            // Antenna
+            ctx.fillStyle = 'white';
+            ctx.fillRect(62, 15, 4, 15);
+            
+            // Antenna light
+            ctx.fillStyle = '#ff6b6b';
+            ctx.beginPath();
+            ctx.arc(64, 12, 4, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Convert to blob and download
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'ai_guide_icon.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        // Polyfill for roundRect if not supported
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                if (typeof radius === 'undefined') {
+                    radius = 5;
+                }
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+    </script>
+</body>
+</html> 
